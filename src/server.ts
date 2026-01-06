@@ -1,4 +1,5 @@
 import express, { Express } from 'express';
+import cors from 'cors';
 import postRoutes from './routes';
 import { swaggerUi, swaggerSpec } from './swagger';
 
@@ -6,6 +7,9 @@ const app: Express = express();
 const PORT = process.env.PORT || 3000;
 
 // Middleware
+app.use(cors({
+  origin: 'http://localhost:5173'
+}));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
